@@ -1,0 +1,30 @@
+[package]
+name = "rustshell"
+version = "1.0.0"
+edition = "2021"
+authors = ["RustShell Contributors"]
+description = "A modern, blazing-fast shell built in Rust"
+license = "MIT"
+readme = "README.md"
+keywords = ["shell", "terminal", "cli", "rust"]
+categories = ["command-line-utilities"]
+repository = "https://github.com/yourusername/rustshell"
+homepage = "https://github.com/yourusername/rustshell"
+
+[dependencies]
+rustyline = "13.0"
+colored = "2.0"
+dirs = "5.0"
+glob = "0.3"
+regex = "1.10"
+chrono = "0.4"
+whoami = "1.4"
+serde = { version = "1.0", features = ["derive"] }
+toml = "0.8"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
